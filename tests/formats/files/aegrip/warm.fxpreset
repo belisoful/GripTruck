@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>FxFactoryPresetCreatedByParameterID</key>
+	<integer>7</integer>
+	<key>FxFactoryPresetParameterValues</key>
+	<dict>
+		<key>1</key>
+		<real>0.5</real>
+		<key>2</key>
+		<integer>3</integer>
+		<key>3</key>
+		<integer>1</integer>
+		<key>4</key>
+		<string>Größe &amp; &lt;Text&gt;</string>
+	</dict>
+	<key>FxFactoryPresetPlugInAuthor</key>
+	<string>Author</string>
+	<key>FxFactoryPresetPlugInLocalizedName</key>
+	<string>Plug-in</string>
+	<key>FxFactoryPresetPlugInUUID</key>
+	<string>A0E3C6B4-9D6D-4C7E-8C39-5B1F1F6F2A11</string>
+	<key>FxFactoryPresetPlugInVersion</key>
+	<string>1.2</string>
+	<key>FxFactoryPresetProductID</key>
+	<string>com.example.product</string>
+	<key>FxGripPresetFramework</key>
+	<string>GripTruckTest</string>
+	<key>FxGripPresetUUID</key>
+	<string>6B0B2F0E-6D0A-4F0C-8E57-0C3C5A1B2D3E</string>
+	<key>FxGripPresetDisplayName</key>
+	<string>Warm</string>
+	<key>FxGripPresetTag</key>
+	<string>look</string>
+	<key>FxGripPresetCreatedTime</key>
+	<string>2026-12-29T12:00:00Z</string>
+	<key>FxGripPresetParameterTags</key>
+	<dict>
+		<key>1</key>
+		<array>
+			<string>look</string>
+			<string>size</string>
+		</array>
+	</dict>
+	<key>FxGripPresetParameterMeta</key>
+	<dict>
+		<key>1</key>
+		<dict>
+			<key>note</key>
+			<string>kept</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

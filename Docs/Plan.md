@@ -1,6 +1,6 @@
 # GripTruck Plan
 
-Date: 2026-12-29. Status: a plan for review. No code exists. Section 8 lists the decisions the developer has to make.
+Date: 2026-12-29. Status: step 2 of section 7 is done, and step 1 is done except for CI, which needs the first push. Section 8 lists the decisions.
 
 GripTruck holds the common tools of the Grip family. It has two parts:
 
@@ -24,7 +24,8 @@ This plan compares the code at these commits:
 - Four C++ copies of the tools exist: in OfxGrip, in AEGrip, and in FxGrip's adapters for both. A fix has to reach each one.
 - The Slang module `GripKernel` was meant to be identical everywhere (D-009). It is not. FxGrip's copy has four functions the others lack.
 - The GPU engine is built and runs on five backends. DirectX 12 is missing, and After Effects and Premiere on Windows need a GPU path.
-- **Recommendation.** Make GripTruck the one source of the tools before any library reaches 1.0. The libraries keep generated copies in 1.x, so each stays self-contained. They link GripTruck directly in 2.x. Finish Slang after the tools have moved.
+- **Order.** Each host library first becomes as specific to its host as it can. Then the three are compared tool by tool, and only what is worth sharing goes into GripTruck. From there a tool can be specialized again where a host or platform gains from it.
+- Until then no tool moves, and the three libraries keep their own code.
 
 ## 2. Inventory
 
@@ -52,7 +53,9 @@ A unit is a header with its source. "Lines" counts OfxGrip's files. "Changed" co
 
 Two causes explain the large differences. AEGrip's hosts need things OpenFX does not have, and OfxGrip has gained features since AEGrip's import on 2026-12-27.
 
-| Unit | Difference | Proposal for GripTruck |
+The last column says how the two forms could become one, if the comparison of section 6 chooses the tool.
+
+| Unit | Difference | Possible common form |
 | --- | --- | --- |
 | `Types` | AEGrip has a channel order (RGBA, ARGB, BGRA) and a 16-bit depth whose white is 32768 | AEGrip's form. It contains OfxGrip's |
 | `Types` | It also holds host ideas: the kind of effect, clip timing, reserved parameter IDs | They stay in the host libraries |
@@ -66,7 +69,7 @@ Two causes explain the large differences. AEGrip's hosts need things OpenFX does
 | `FrameData` | OfxGrip reads versions 1 and 2 and writes the smaller one that fits. AEGrip reads and writes version 2 | OfxGrip's form. It reads everything both have written |
 | `InferenceDiskCache` | Another version in each | AEGrip's form. It is a cache, so old files are ignored |
 
-The records of open fixes show the cost of copies. AEGrip's table marks 38 rows as open for OfxGrip, and OfxGrip's commit `6498029` has since ported fixes from that audit. Nobody can tell from the table which rows are still true.
+The records of open fixes show the cost of keeping the same code in several places. AEGrip's table marks 38 rows as open for OfxGrip, and OfxGrip's commit `6498029` has since ported fixes from that audit. Nobody can tell from the table which rows are still true.
 
 ### 2.3 What FxGrip can share
 
@@ -77,15 +80,18 @@ FxGrip's core is Objective-C, and its public API is Objective-C. It runs in its 
 | `GripKernel.slang`, embedded kernels | The file itself | Slang is the same in every library |
 | Kernel layout, metadata, pipeline | The format and test vectors | The code is written on Metal and FxPlug types |
 | Kernel build script | The script | Each library's script calls `slangc` in the same way |
-| Preset files, property lists, instance channel, compressed image payloads | The format and test files | A file from one library must open in another |
-| Curve and gradient tables, histogram levels, timecode, color matrices, rules, URL list | Test vectors | The same input must give the same numbers |
-| Fast multipole method, particles, motion | Test vectors | Both are deterministic, and OfxGrip's is a port |
+| Preset files, property lists, JPEG, HEIC, and AVIF payloads | The format and test files | A preset from one library must open in another |
+| Lossless image payloads, compression envelope, instance channel | Nothing | FxGrip's forms differ from the C++ ones, and no feature needs them to match |
+| Curve tables, timecode, color matrices, URL list | Test vectors | The same input must give the same numbers |
+| Gradients, histogram levels | Nothing | FxGrip gets a gradient from its host, and applies levels in its kernels |
+| Rules | Nothing | FxGrip has no rule language |
+| Fast multipole method, particle random numbers, camera motion | Test vectors | Both are deterministic, and OfxGrip's is a port |
 | Values saved in a project (curves, paths, frame data) | Nothing | FxGrip saves them as Cocoa archives, the C++ libraries as their own binary form. A project never crosses between hosts |
 | Text, windows, inspector controls, live image views | Nothing | They are Cocoa views inside FxPlug's own process |
 | StoreKit and FxFactory providers | The entitlement record's format | FxGrip links the stores directly |
 | The two C++ adapters | The code itself | They carry about 40,000 lines each of the siblings' tools, byte for byte |
 
-**Proposal.** FxGrip stays Objective-C and takes the module, the formats, and the test vectors. Its adapters take GripTruck's code through the libraries they copy. A later rewrite of FxGrip's core on C++ is possible and not planned.
+FxGrip stays the Objective-C library of its host. What it could share is the module, the formats, and the test vectors.
 
 ## 3. Border with OpenGrip
 
@@ -113,7 +119,9 @@ OpenGrip ──► FxGrip, OfxGrip, AEGrip ──► GripTruck
 
 The first eight rows are the table in OpenGrip's plan of the same date. The last two rows were added to both plans the same day, so the border is agreed.
 
-OpenGrip can start before GripTruck exists. Its first trial uses the tools of the host library it is built on. Its 1.0 needs GripTruck and the 2.x host libraries. The types in its public API follow from step 3 of section 7, so `Types` and `Image` are agreed with OpenGrip before they are fixed.
+OpenGrip can start before GripTruck exists. Its first trial uses the tools of the host library it is built on. Its 1.0 needs GripTruck. `Types` and `Image` are agreed with OpenGrip before they are fixed.
+
+The table says where a tool belongs once it is shared. It does not say that every tool in the first column moves. Section 6 decides that.
 
 **GripTruck never contains:**
 
@@ -182,15 +190,15 @@ Resolve, After Effects, and Premiere load plug-ins into their own process. Two p
 
 The tools use the library's name today in environment variables, cache keys, window classes, and messages. Names inside GripTruck must not change what a finished plug-in uses.
 
-The host library hands GripTruck an identity when it loads: the name for messages, the prefix of environment variables, and the prefix for window classes. The support, cache, and log folders come through the paths interface. OfxGrip and AEGrip pass the values they use now, so no folder moves.
+A host library that uses GripTruck hands it an identity when it loads: the name for messages, the prefix of environment variables, and the prefix for window classes. The support, cache, and log folders come through the paths interface. OfxGrip and AEGrip pass the values they use now, so no folder moves.
 
 ### 4.5 Formats
 
 A format is a promise to saved projects and files. It outlives the code.
 
-- GripTruck gets a list of every stored format with its signature, version, and test files. The tools write fifteen signatures: fourteen begin with `OG`, and one is `GFLT`. They stay as they are.
+- `Docs/Formats.md` lists every stored format with its signature, version, and layout. The C++ tools write sixteen signatures: fifteen begin with `OG`, and one is `GFLT`. They stay as they are.
 - A reader accepts every version that a library has ever written.
-- Test files come from OfxGrip, AEGrip, and FxGrip. A test fails when a reader stops accepting one.
+- Test files come from OfxGrip, AEGrip, and FxGrip. A test fails when a new difference between the libraries appears.
 - The formats that FxGrip shares are in section 2.3.
 
 ## 5. Slang and the GPU engine
@@ -223,7 +231,7 @@ An effect can also carry a native kernel for one backend. The catalog picks the 
 
 ### 5.3 Design
 
-- **The official module** is `GripTruck/kernels/GripKernel.slang`. Its base is FxGrip's version. Every library ships a byte-for-byte copy, and a check compares the hash.
+- **The common module** is `GripTruck/kernels/GripKernel.slang`. Its base is FxGrip's version, which contains the others. A library may take it over or keep its own.
 - **The contract has a version.** A new function raises the minor number. A change of `GripTile` raises the major number, and every library still renders kernels built before it, as FxGrip and OfxGrip do now with the 544-byte form.
 - **Names stay.** The block is still called `FxGripShader`, and the default entry point `fxGripKernel`. Existing kernels depend on both.
 - **One metadata vocabulary.** FxGrip's keys are the base, because they are the superset. A reader that meets a key it cannot serve reports an error. Today OfxGrip and AEGrip refuse an unknown key of a frame, list an unknown key of a parameter, and store an unknown top-level key without a report.
@@ -242,115 +250,98 @@ An effect can also carry a native kernel for one backend. The catalog picks the 
 
 ### 5.5 Place in the order
 
-Finishing Slang comes after the tools have moved (step 6 below). The engine moves as it is. Then one change to the module, the metadata, or a backend reaches every library at once. Before that, each change would have to be made in four copies.
+Finishing Slang in GripTruck comes after the common pieces are in place (step 6 below). A host library can still add a backend or a native kernel for its own host before that. Such work is part of making it specific, and it shows what a common engine has to offer.
 
-One small part comes earlier: the text of `GripKernel` becomes identical in all libraries (step 2), so that the copies stop drifting.
+One small part comes earlier: the common text of `GripKernel` (step 2). It changes nothing in the libraries.
 
-## 6. Adoption
+## 6. From three specific libraries to common tools
 
-### 6.1 Version lines
+### 6.1 The order
 
-The plan of October 2026 says that each 1.x is self-contained, that GripTruck is extracted from the three 1.x libraries, and that 2.x adopts it.
+The developer decided this on 2026-12-29:
 
-I would keep the first and the last part and change the middle one:
+1. FxGrip, OfxGrip, and AEGrip become as specific to their hosts as they can. This shows what each one looks like at its best.
+2. The three are compared, tool by tool. A tool may move to GripTruck, or it may not.
+3. GripTruck gets the general form of the tools that are worth sharing.
+4. A tool is specialized again from the general form where a host or a platform gains from it.
 
-| Stage | Source of the tools | In a host library | Public API |
-| --- | --- | --- | --- |
-| Today | OfxGrip, and changes in each copy | Its own files | — |
-| 0.x and 1.x | **GripTruck** | A generated copy under the library's own name and namespace | Unchanged |
-| 2.x | GripTruck | Linked. The old names are aliases | Major version |
+This keeps the plan of October 2026: each 1.x is self-contained, GripTruck is extracted after the 1.x lines, and 2.x can adopt it.
 
-- **1.x stays self-contained.** A person who downloads OfxGrip 1.0 needs nothing else.
-- **The method is proven.** AEGrip already imports 113 units this way, with a script, a pinned commit, and a check that rejects an edited copy. FxGrip's adapters do the same.
-- **Why before 1.0.** 1.0 freezes the formats and names. The three implementations exist and nothing is released as 1.0, so this is the cheapest moment to settle them.
-- **What it costs.** A tool is changed in GripTruck first and imported afterwards. That is one step more for each fix, and one place instead of four.
+### 6.2 The comparison
 
-2.x brings one more gain: an image is then the same type in every library, and OpenGrip passes it on without a conversion.
+Each tool gets one of three results:
 
-### 6.2 Protection
-
-- **Public API.** The import writes the same header paths and namespaces that exist now. In 2.x, `ofxgrip::Image` is an alias of `griptruck::Image`. Code that forward-declares such a class must include the header. That is why it is a major version.
-- **Saved projects.** The format tests of section 4.5 and OfxGrip's baseline of saved projects run before and after each import.
-- **Rendered pixels.** The conformance suite and OfxGrip's baseline records must not change in a move. A wanted change is a separate commit.
-- **C contract and Rust.** Both sit above the tools and do not change.
-- **Way back.** Each library pins a GripTruck commit. An import that fails is undone by the old pin.
-
-### 6.3 Order
-
-| Order | Library | Why |
+| Result | When | Example of today |
 | --- | --- | --- |
-| 1 | OfxGrip | It is the origin of the files. It has the broadest tests: three systems in CI, every backend, and saved projects |
-| 2 | AEGrip | It already imports by script. Only the source changes, and most of its patches disappear. It waits for its live phase |
-| 3 | FxGrip's adapters | They copy OfxGrip and AEGrip, so they follow at their next import without extra work |
-| 4 | FxGrip itself | The module, the build script, the formats, and the test vectors |
+| **Common** | The specific forms still do the same, and the differences are names or additions | Curves, property lists, the multipole method |
+| **Platform** | The code is bound to a system and not to a host | The folder watcher, the font list, the tool window |
+| **Stays** | The best form differs by host, or only one host needs it | Possibly the color pass, whose rows and channels differ by host |
+
+- The numbers of section 2 are the starting point. They are measured again when the libraries are finished.
+- A difference that makes a library faster or simpler on its host is a reason to leave a tool where it is.
+- The format files of step 2 show whether a shared tool still reads what the libraries have written.
+
+### 6.3 Protection when a library adopts a tool
+
+Adoption is a choice for each tool and each library. It belongs to a 2.x line.
+
+- **Public API.** The old name becomes an alias of the GripTruck type. Code that forward-declares such a class must include the header. That is why it is a major version.
+- **Saved projects.** The format tests of section 4.5 and OfxGrip's baseline of saved projects run before and after.
+- **Rendered pixels.** The baseline records must not change in a move. A wanted change is a separate commit.
+- **Way back.** A library pins a GripTruck commit, and the old pin undoes a change.
 
 ## 7. Steps
 
 | # | Step | Done when | Needs |
 | --- | --- | --- | --- |
-| 1 | Skeleton: CMake presets, warnings as errors, sanitizers, layer check, CI for three systems, the rules for contributors, the import script | An empty library builds and tests on all three systems | A yes to start. CI needs the first push |
-| 2 | Formats and vectors: the list of formats, test files from each library, one text of `GripKernel` | Each library reads the files of the others where section 2.3 says so | Decision 2. The test files come from the committed code of each library. AEGrip takes the new module after its live phase |
-| 3 | Base, images and values, with the merges of section 2.2 | The units' tests pass under each sanitizer, on three systems | Decision 1. OpenGrip agrees to the types |
-| 4 | Platform, overlay and editors, tracking, inference, channel, licensing, space | The same, and the class prefix check passes | Step 3 |
-| 5 | The GPU engine as it is, with five backends | Every backend gives the results it gives in OfxGrip | Step 3, the Windows machine with the NVIDIA card |
-| 5a | OfxGrip imports from GripTruck | Its Full Check passes, and its baseline records do not change | Steps 3 to 5 |
-| 5b | AEGrip imports from GripTruck | Its tests pass without a patch for a tool | After its live phase |
-| 6 | Finish Slang: one metadata vocabulary, one build script, the conformance suite, CUDA for AEGrip, DirectX 12 | Section 5.2 has no open row | Step 5. DirectX 12 needs a Windows machine |
-| 7 | GripTruck 1.0. The host libraries release 1.0 with generated copies | The formats and the public API are frozen | Steps 1 to 6 |
-| 8 | 2.x: the host libraries link GripTruck | No generated copy is left | OpenGrip's needs |
-
-Steps 3 to 5 move one group at a time. A group is finished when OfxGrip could import it.
+| 1 | Skeleton: CMake presets, warnings as errors, sanitizers, layer check, CI for three systems, the rules for contributors | An empty library builds and tests. CI shows it on all three systems | Done on the Mac. CI needs the first push |
+| 2 | Formats and vectors: the list of formats, test files from each library, the common text of `GripKernel` | The libraries read each other's files where section 2.3 says so | Done. `Docs/Formats.md` has the results |
+| 3 | The host libraries become specific to their hosts | Their owners say so for each one | No work in GripTruck. AEGrip's live phase starts on 2026-12-30 |
+| 4 | The comparison of section 6.2 | Each tool has a result, and the developer agrees | Step 3 |
+| 5 | The common and platform tools in GripTruck, one layer at a time | Their tests pass under each sanitizer, on three systems | Step 4. OpenGrip agrees to the types |
+| 6 | Finish Slang: one metadata vocabulary, one build script, the conformance suite, the missing backends | Section 5.2 has no open row | Step 5, and the Windows machine |
+| 7 | Adoption in 2.x, for each tool that a library wants | The checks of section 6.3 pass | Step 5 |
 
 ## 8. Decisions for the developer
 
-| # | Question | Recommendation |
+| # | Question | Answer or recommendation |
 | --- | --- | --- |
-| 1 | Does GripTruck become the source of the tools before 1.0, with generated copies in 1.x? The plan of October extracts it after 1.x | Yes. Section 6.1 gives the reasons |
-| 2 | May work start on steps 1 and 2 now, locally and without a push? | Yes. Section 9 shows that their design is settled |
-| 3 | Does FxGrip stay Objective-C and share the module, formats, and test vectors, with no C++ in its core? | Yes. A rewrite brings risk to the most mature library and no new feature |
-| 4 | Is DirectX 12 built in GripTruck, after the conformance suite exists, instead of in AEGrip first? | Yes. CUDA comes first, because it exists and serves NVIDIA cards. DirectX 12 then covers the other cards |
-| 5 | Are the examples in a repository of their own, `GripTruck-Examples`? | Yes. Locally first. Creating it on GitHub needs a separate yes |
+| 1 | Does GripTruck become the source of the tools before 1.0? | **Decided 2026-12-29: no.** The libraries become specific first (section 6.1) |
+| 2 | May work start on steps 1 and 2, locally and without a push? | **Decided 2026-12-29: yes** |
+| 3 | Does FxGrip stay Objective-C? | Recommended: yes. It follows from decision 1 |
+| 4 | Is DirectX 12 built in AEGrip first, as part of making it specific? | Recommended: yes. Only Adobe's hosts need it. GripTruck can take it over in step 6 |
+| 5 | Are the examples in a repository of their own, `GripTruck-Examples`? | Recommended: yes. Locally first, once step 5 has tools to show. Creating it on GitHub needs a separate yes |
 
 These follow the existing decisions, and I take them as settled unless the developer objects:
 
 - MIT license, C++20, CMake, `griptruck::`, static libraries.
 - No C interface and no Rust crate for GripTruck itself. OpenGrip has the C contract.
-- The stores live in GripTruck as separate libraries, because three hosts use them.
 - OfxGrip's Full Check is the model: debug, address and thread sanitizers, x86_64, coverage, Linux, Windows.
 
 ## 9. Certain and open
 
-**Could be built now.** Each part exists in at least two libraries and the copies agree, or a decision already covers it. The first three rows are steps 1 and 2 and need decision 2. The last two rows belong to steps 3 and 4 and also need decision 1.
+**Is built.** It holds for every result of the comparison.
 
 | Part | Why it is certain |
 | --- | --- |
-| Skeleton, layer check, import script | OfxGrip and AEGrip use the same forms today |
+| Skeleton, layer check | OfxGrip and AEGrip use the same forms today |
 | List of formats, test files | It records what exists |
-| One text of `GripKernel` | FxGrip's copy contains the others, and the outputs were compared |
-| Codec, digest, UUID, JSON, numbers, property lists, rules, timecode, color gamut, transforms | At most 4 changed lines per unit, most of them version notes. They need `Types`, whose merge is a plain union |
-| Multipole method, fonts, image codecs, the tool window on Windows, SceneKit interaction, Vision tracking | Most of these units are identical. The largest difference is 15 lines |
+| The common text of `GripKernel` | FxGrip's copy contains the others, and the outputs were compared |
 
-**Waits for a decision.**
-
-| Part | Decision |
-| --- | --- |
-| Moving any library to GripTruck | 1 |
-| The start | 2 |
-| FxGrip's core | 3 |
-| DirectX 12 | 4 |
+**Waits for the comparison.** Every tool. The likely candidates are the units whose copies are nearly identical: codec, digest, UUID, JSON, numbers, property lists, rules, timecode, color gamut, transforms, multipole method, fonts, and image codecs.
 
 **Waits for something else.**
 
 | Part | Waits for |
 | --- | --- |
 | Row order, channel order, and alpha of Adobe frames | AEGrip's live tests from 2026-12-30. The engine supports each form, so a wrong guess changes AEGrip and not GripTruck |
-| Which tools AEGrip changes during its live phase | The same tests. AEGrip imports after them |
+| Which tools AEGrip changes during its live phase | The same tests |
 | DirectX 12: the form of the host's frames, and how work joins the host's queue | A Windows machine with After Effects or Premiere |
 | CUDA in After Effects and Premiere | The same, with an NVIDIA card |
 | ARM on Windows | A machine. The code compiles in AEGrip and has never run |
 | Windows and views on Linux | A choice of toolkit, and a Linux host with a display |
 | Tracking on Windows and Linux | A model for the inference interface |
-| The 2.x aliases | OpenGrip's first adapter, which shows what it needs |
+| The types that OpenGrip needs | OpenGrip's first adapter |
 
 ## 10. Examples
 
@@ -377,7 +368,8 @@ Examples that are effects belong to OpenGrip-Examples and to the examples of the
 ## 11. Risks
 
 - **A move changes pixels or a file.** The baseline records, format tests, and the conformance suite run before and after.
-- **Three libraries wait for one.** A library can pin an older GripTruck commit and stay there.
+- **The libraries drift further apart before the comparison.** That is wanted where a host gains from it. The format files show when a stored form drifts by accident.
+- **Three libraries wait for one.** Adoption is a choice, and a library can pin an older GripTruck commit.
 - **A tool grows host knowledge again.** The layer check rejects host headers, and a test searches the sources for host names in conditions.
 - **AEGrip's live phase is short.** No step asks AEGrip for work before it ends.
 - **Disk space on the development Mac.** A full set of OfxGrip's build folders does not fit beside the others. GripTruck keeps one local build folder and leaves the other configurations to CI.

@@ -1,0 +1,11 @@
+{
+  "activationId": "activation",
+  "expiresAt": "2026-12-29T09:20:00Z",
+  "inBillingRetry": false,
+  "issuedAt": "2025-12-29T09:20:00Z",
+  "kind": "subscription",
+  "productId": "com.example.product",
+  "providerName": "file",
+  "status": "licensed",
+  "willRenew": true
+}

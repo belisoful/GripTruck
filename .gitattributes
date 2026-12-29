@@ -1,0 +1,6 @@
+# Keep the vendored headers out of the language statistics.
+external/** linguist-vendored
+# A check compares these files byte for byte.
+kernels/** text eol=lf
+tests/formats/files/** binary
+tests/formats/*.json text eol=lf

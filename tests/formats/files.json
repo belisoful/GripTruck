@@ -1,0 +1,533 @@
+{
+  "commits": {
+    "ofxgrip": "fede742",
+    "aegrip": "fdc90a5",
+    "fxgrip": "496b2c9"
+  },
+  "files": {
+    "ofxgrip/bodies.ogbt": {
+      "sha256": "698c4241c54ff02dcad5f4f3d03f030c29556a6141076f2999190abb1d692cce",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/curves.ogcs": {
+      "sha256": "08040663c0f336556b34e741eb69cf34e4c5e5aa9fccf01a89030092b3bcf60d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/dictionary.ogvd": {
+      "sha256": "5d8118d3f088551cbc0bac08de25b274780fac9b0045a9e26a78de025c757d28",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/entitlement.json": {
+      "sha256": "3a7fb77d2da4d419a474c989b2cb964c5621402bfaf7f19b5debb70459fb57a9",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/entitlement.ogle": {
+      "sha256": "a6087577563aee28c8b0fb610c17dc4c2a8556c263af478c6b7b2fffd9fba299",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/envelope-lz4.ogz1": {
+      "sha256": "29901892ce013f4e7ce56adebfe79cd0eb7f2c1b723d1e70b94af6ebabc4ea66",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/envelope-lzfse.ogz1": {
+      "sha256": "d86076898d10b95d6afc7a03b0ea19f9f2d789413d531a8074693de390c8a255",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/envelope-lzma.ogz1": {
+      "sha256": "5b91f17305a3472ed8de1f024a3ab042a34380b6e53a9a7f2ca20404ade7498f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/envelope-zlib.ogz1": {
+      "sha256": "86e7def259f2ae9e66e5c249931704d99073968738920c751248232875c4626d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/flat.gflt": {
+      "sha256": "bfbf42b16960ab7085f5283a825a2a402c27ccde1e736435b4a0b3c303ce130b",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/frames-wide.ogfd": {
+      "sha256": "49835a92da953477b11c14409a7c1ddcf7e1523d5fc9212c4fdaba04327a5d4d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/frames.ogfd": {
+      "sha256": "1def1a2cb27eb38075656d97ab8709f35dbd28b4b551685a9d44a9cd5a91f38f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "refused: Codec: The frame data is unreadable (another codec version)"
+      }
+    },
+    "ofxgrip/gradient.oggr": {
+      "sha256": "f6487c332091af48cd9e6627af1b1275d20235274449fdecdcde8feb4b59c24a",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/image-lz4.ogci": {
+      "sha256": "3e8cfb022b433d16e8ca7ed711c62d06e98aa9144f1a2f6e702ee003c47dc61d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/image-lzfse.ogci": {
+      "sha256": "f23ac654aa2804e1e4b557cf464448962c5458b4e296565e2c3b8be3e34da6db",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/image-lzma.ogci": {
+      "sha256": "a95dca773e54e188a5bc0066bf03d620f44fce6ffe260f06312ffaae104acdb7",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/image-none.ogci": {
+      "sha256": "fa6697568eff526c9e58a3dd86e05a8ab989539c3527d3b1de4fd46e6d0ee436",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/image-zlib.ogci": {
+      "sha256": "28e23630d1994410356131317a65ec17ba2524a429ecbb8e705901b63b317ba5",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/interaction.ogpi": {
+      "sha256": "ab217b1199d49dadfacc9bb8bbbba08972a2f924955991040a01ea8e6c58b4ec",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/levels.oghl": {
+      "sha256": "8290769d503c4514ea0c02b8d6ecf2358c2fe632b7c4b18d8247d4f6817bcf9f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/path.ogpd": {
+      "sha256": "91e5f09fa84ff3708fbf10c23ca29307eba2af7badae5b1c17d0afa589c89753",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/payload.jpeg": {
+      "sha256": "e2cf979d6bc31ae98796f7e523fa8ae5c3a5e021fcdcaa9f11abf21846a65b85",
+      "read": {
+        "ofxgrip": "close",
+        "aegrip": "close",
+        "fxgrip": "close"
+      }
+    },
+    "ofxgrip/payload.lz4": {
+      "sha256": "e00b1e97ab655fc6db3c78b92dd222790fd1719ec6e764c0a5cd9d6de37c6688",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "ofxgrip/payload.lzfse": {
+      "sha256": "a3bf338ffde356d512b68f839b31d221038cc0315d4570841bc81b4942ab386f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "ofxgrip/payload.lzma": {
+      "sha256": "971fd8dd50c848fa9b29989d63b0bf29d1f574eae9b35f1e19e2ca4a4e09cb0f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "ofxgrip/payload.zlib": {
+      "sha256": "796235ce39fab6f8371c803594a62ebf3be5168f27d5e7e2213b6e2d294995cf",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "ofxgrip/picture.ogic": {
+      "sha256": "662d77108d071e9d706444fea11f9f3270c0f87af030300bf58f604f9670fdf8",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "refused"
+      }
+    },
+    "ofxgrip/scene.ogsc": {
+      "sha256": "56d1542114a683845609b74f3029a54293e2a801d11afb1b955f869377b53b0e",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/tracker.ogot": {
+      "sha256": "205a80c8235860cd6f60995537d73967e41784addc25fb2c3549c7fe27f39fc0",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "ofxgrip/warm.fxpreset": {
+      "sha256": "58a43cbd6acea8d7f8fc4fe4080dd946a502da12471924cc6e5171c909e12d37",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "same"
+      }
+    },
+    "ofxgrip/whitelist.oguw": {
+      "sha256": "9e47d31fb7aed89f636288ee824ea060d03e3b7e3a4129ed42ae1f03984fbd72",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/bodies.ogbt": {
+      "sha256": "698c4241c54ff02dcad5f4f3d03f030c29556a6141076f2999190abb1d692cce",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/curves.ogcs": {
+      "sha256": "08040663c0f336556b34e741eb69cf34e4c5e5aa9fccf01a89030092b3bcf60d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/dictionary.ogvd": {
+      "sha256": "5d8118d3f088551cbc0bac08de25b274780fac9b0045a9e26a78de025c757d28",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/entitlement.json": {
+      "sha256": "3a7fb77d2da4d419a474c989b2cb964c5621402bfaf7f19b5debb70459fb57a9",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/entitlement.ogle": {
+      "sha256": "a6087577563aee28c8b0fb610c17dc4c2a8556c263af478c6b7b2fffd9fba299",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/envelope-lz4.ogz1": {
+      "sha256": "29901892ce013f4e7ce56adebfe79cd0eb7f2c1b723d1e70b94af6ebabc4ea66",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/envelope-lzfse.ogz1": {
+      "sha256": "d86076898d10b95d6afc7a03b0ea19f9f2d789413d531a8074693de390c8a255",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/envelope-lzma.ogz1": {
+      "sha256": "5b91f17305a3472ed8de1f024a3ab042a34380b6e53a9a7f2ca20404ade7498f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/envelope-zlib.ogz1": {
+      "sha256": "86e7def259f2ae9e66e5c249931704d99073968738920c751248232875c4626d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/flat.gflt": {
+      "sha256": "bfbf42b16960ab7085f5283a825a2a402c27ccde1e736435b4a0b3c303ce130b",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/frames-wide.ogfd": {
+      "sha256": "49835a92da953477b11c14409a7c1ddcf7e1523d5fc9212c4fdaba04327a5d4d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/frames.ogfd": {
+      "sha256": "c06afc0889b218c641c1a73f6b2c74733cfc526e658e75b7149c22fbed265677",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/gradient.oggr": {
+      "sha256": "f6487c332091af48cd9e6627af1b1275d20235274449fdecdcde8feb4b59c24a",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/image-lz4.ogci": {
+      "sha256": "3e8cfb022b433d16e8ca7ed711c62d06e98aa9144f1a2f6e702ee003c47dc61d",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/image-lzfse.ogci": {
+      "sha256": "f23ac654aa2804e1e4b557cf464448962c5458b4e296565e2c3b8be3e34da6db",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/image-lzma.ogci": {
+      "sha256": "a95dca773e54e188a5bc0066bf03d620f44fce6ffe260f06312ffaae104acdb7",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/image-none.ogci": {
+      "sha256": "fa6697568eff526c9e58a3dd86e05a8ab989539c3527d3b1de4fd46e6d0ee436",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/image-uint15.ogci": {
+      "sha256": "14b187e3feb8c85da61c69a5c93772439111902f92bad98e089de17b3f742d17",
+      "read": {
+        "aegrip": "same"
+      }
+    },
+    "aegrip/image-zlib.ogci": {
+      "sha256": "28e23630d1994410356131317a65ec17ba2524a429ecbb8e705901b63b317ba5",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/interaction.ogpi": {
+      "sha256": "ab217b1199d49dadfacc9bb8bbbba08972a2f924955991040a01ea8e6c58b4ec",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/levels.oghl": {
+      "sha256": "8290769d503c4514ea0c02b8d6ecf2358c2fe632b7c4b18d8247d4f6817bcf9f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/path.ogpd": {
+      "sha256": "91e5f09fa84ff3708fbf10c23ca29307eba2af7badae5b1c17d0afa589c89753",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/payload.jpeg": {
+      "sha256": "e2cf979d6bc31ae98796f7e523fa8ae5c3a5e021fcdcaa9f11abf21846a65b85",
+      "read": {
+        "ofxgrip": "close",
+        "aegrip": "close",
+        "fxgrip": "close"
+      }
+    },
+    "aegrip/payload.lz4": {
+      "sha256": "e00b1e97ab655fc6db3c78b92dd222790fd1719ec6e764c0a5cd9d6de37c6688",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "aegrip/payload.lzfse": {
+      "sha256": "a3bf338ffde356d512b68f839b31d221038cc0315d4570841bc81b4942ab386f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "aegrip/payload.lzma": {
+      "sha256": "971fd8dd50c848fa9b29989d63b0bf29d1f574eae9b35f1e19e2ca4a4e09cb0f",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "aegrip/payload.zlib": {
+      "sha256": "796235ce39fab6f8371c803594a62ebf3be5168f27d5e7e2213b6e2d294995cf",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "refused"
+      }
+    },
+    "aegrip/picture.ogic": {
+      "sha256": "7c4e805897830b45427657b4b689741c1f7423ed608a9ce4dda1cfefeb51f8d5",
+      "read": {
+        "ofxgrip": "refused",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/scene.ogsc": {
+      "sha256": "56d1542114a683845609b74f3029a54293e2a801d11afb1b955f869377b53b0e",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/tracker.ogot": {
+      "sha256": "205a80c8235860cd6f60995537d73967e41784addc25fb2c3549c7fe27f39fc0",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "aegrip/warm.fxpreset": {
+      "sha256": "a004dd9d072ff4a337295338b47db6e0cdb0e98fd268eef6c4035419dc586ef7",
+      "read": {
+        "ofxgrip": "other values",
+        "aegrip": "same",
+        "fxgrip": "other values: FxGripPresetCategory, FxGripPresetPreview, FxGripPresetThumbnail"
+      }
+    },
+    "aegrip/whitelist.oguw": {
+      "sha256": "9e47d31fb7aed89f636288ee824ea060d03e3b7e3a4129ed42ae1f03984fbd72",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same"
+      }
+    },
+    "fxgrip/envelope-lz4.fxgz": {
+      "sha256": "69555e427110c1f987443e34440f5a6baf042174b698de46dddd492f20d8ba8a",
+      "read": {
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/envelope-lzfse.fxgz": {
+      "sha256": "b1998d4697a37a01a7040f80d4c639f721ea88420376d1db0b094e6165262e5c",
+      "read": {
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/envelope-lzma.fxgz": {
+      "sha256": "0ab31683f8d5659707717841898cc8d5eeb95f895d5b047e3695a5382b955ca5",
+      "read": {
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/envelope-zlib.fxgz": {
+      "sha256": "490725be4bc5818e8db42f84a29b0981d0e571393cc2f4eed5839d89e7256312",
+      "read": {
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/payload.jpeg": {
+      "sha256": "aec3e7e72ca2822b560f67ae1138e6f24f93c09e33ce21f28c0b05a548863570",
+      "read": {
+        "ofxgrip": "close",
+        "aegrip": "close",
+        "fxgrip": "close"
+      }
+    },
+    "fxgrip/payload.lz4": {
+      "sha256": "0ca4fd32f50dd027641bdc1a52b39ffb16d218f312dc9a4853ce7a0b0380a7f5",
+      "read": {
+        "ofxgrip": "refused",
+        "aegrip": "refused",
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/payload.lzfse": {
+      "sha256": "9f6fb51c34afd600b3e597c5955eb8ef29b570084f5dff16e5d12e63ea659799",
+      "read": {
+        "ofxgrip": "refused",
+        "aegrip": "refused",
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/payload.lzma": {
+      "sha256": "845d3988f4f47393782387e7d25c2c754ded212099b6f2ca1d57b71d2f1c794c",
+      "read": {
+        "ofxgrip": "refused",
+        "aegrip": "refused",
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/payload.zlib": {
+      "sha256": "56d40a055c9756f71bf515d6176f260d379139b946ad7e1a5c35b76af22ee5db",
+      "read": {
+        "ofxgrip": "refused",
+        "aegrip": "refused",
+        "fxgrip": "same"
+      }
+    },
+    "fxgrip/warm.fxpreset": {
+      "sha256": "ecc449c974ef15ee628c78886536c306c3f5a8328940aaeced6414234378726e",
+      "read": {
+        "ofxgrip": "same",
+        "aegrip": "same",
+        "fxgrip": "same"
+      }
+    }
+  }
+}

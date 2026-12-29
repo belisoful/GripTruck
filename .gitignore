@@ -1,3 +1,14 @@
+# Build output
+build/
+*.profraw
+*.profdata
+__pycache__/
+
+# Reference clones and personal files
+local/
+
+# Editors and OS
 .DS_Store
-/build/
-/local/
+.vscode/
+.idea/
+xcuserdata/
