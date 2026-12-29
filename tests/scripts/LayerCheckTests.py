@@ -53,6 +53,10 @@ class LayerCheck(unittest.TestCase):
     def test_an_include_of_a_higher_layer_fails(self):
         self.assertProblem("a layer above", src__core__Low_dot_cpp="#include <griptruck/core/High.hpp>\n")
 
+    def test_an_include_through_a_parent_folder_finds_its_layer(self):
+        self.assertEqual(self.check(src__core__High_dot_hpp="", src__mac__Low_dot_hpp="", src__core__High_dot_cpp='#include "../mac/Low.hpp"\n'), (0, ""))
+        self.assertProblem("a layer above", src__core__High_dot_hpp="", src__mac__Low_dot_mm='#include "../core/High.hpp"\n')
+
     def test_a_header_from_outside_that_is_not_listed_fails(self):
         self.assertProblem("ofxCore.h, which", src__core__Low_dot_cpp="#include <ofxCore.h>\n")
         self.assertProblem("Host/Effect.h, which", src__core__Low_dot_cpp='#  include "Host/Effect.h"\n')
