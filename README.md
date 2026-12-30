@@ -18,6 +18,8 @@ What is here today:
 | `kernels/GripKernel.slang` | The common text of the Slang kernel contract |
 | `cmake/GripTruckLayers.cmake` | The layers, and the headers from outside that are allowed |
 
+[GripTruck-Examples](https://github.com/belisoful/GripTruck-Examples) is the place for the examples. It has none yet.
+
 ## Build
 
 CMake 3.24, Ninja, Python 3.9, and a C++20 compiler are needed.

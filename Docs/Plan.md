@@ -1,6 +1,6 @@
 # GripTruck Plan
 
-Date: 2026-12-29. Status: step 2 of section 7 is done, and step 1 is done except for CI, which needs the first push. Section 8 lists the decisions.
+Date: 2026-12-29. Status: steps 1 and 2 of section 7 are done. Section 8 lists the decisions.
 
 GripTruck holds the common tools of the Grip family. It has two parts:
 
@@ -294,7 +294,7 @@ Adoption is a choice for each tool and each library. It belongs to a 2.x line.
 
 | # | Step | Done when | Needs |
 | --- | --- | --- | --- |
-| 1 | Skeleton: CMake presets, warnings as errors, sanitizers, layer check, CI for three systems, the rules for contributors | An empty library builds and tests. CI shows it on all three systems | Done on the Mac. CI needs the first push |
+| 1 | Skeleton: CMake presets, warnings as errors, sanitizers, layer check, CI for three systems, the rules for contributors | An empty library builds and tests. CI shows it on all three systems | Done. CI passes on macOS, Linux, and Windows |
 | 2 | Formats and vectors: the list of formats, test files from each library, the common text of `GripKernel` | The libraries read each other's files where section 2.3 says so | Done. `Docs/Formats.md` has the results |
 | 3 | The host libraries become specific to their hosts | Their owners say so for each one | No work in GripTruck. AEGrip's live phase starts on 2026-12-30 |
 | 4 | The comparison of section 6.2 | Each tool has a result, and the developer agrees | Step 3 |
@@ -310,7 +310,7 @@ Adoption is a choice for each tool and each library. It belongs to a 2.x line.
 | 2 | May work start on steps 1 and 2, locally and without a push? | **Decided 2026-12-29: yes** |
 | 3 | Does FxGrip stay Objective-C? | Recommended: yes. It follows from decision 1 |
 | 4 | Is DirectX 12 built in AEGrip first, as part of making it specific? | Recommended: yes. Only Adobe's hosts need it. GripTruck can take it over in step 6 |
-| 5 | Are the examples in a repository of their own, `GripTruck-Examples`? | Recommended: yes. Locally first, once step 5 has tools to show. Creating it on GitHub needs a separate yes |
+| 5 | Are the examples in a repository of their own, `GripTruck-Examples`? | **Decided 2026-12-29: yes.** [GripTruck-Examples](https://github.com/belisoful/GripTruck-Examples) exists. Its examples come once step 5 has tools to show |
 
 These follow the existing decisions, and I take them as settled unless the developer objects:
 
