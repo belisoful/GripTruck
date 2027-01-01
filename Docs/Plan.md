@@ -363,6 +363,8 @@ Tools have no host. So each example is a small program that a person can run, or
 
 `one-kernel` comes first, because it is also the tool for step 6.
 
+The commit with the first example also brings `.github/workflows/ci.yml`. It follows GripTruck's workflow, checks out GripTruck as the sibling folder, and builds and tests on macOS, Linux, and Windows. Before that there is nothing to build, so a workflow would prove nothing.
+
 Examples that are effects belong to OpenGrip-Examples and to the examples of the host libraries.
 
 ## 11. Risks
